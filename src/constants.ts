@@ -89,10 +89,10 @@ export function getActiveWhatsApp(pool: PoolType = "TESTE"): string {
   const now = new Date();
   const startOfYear = new Date(now.getFullYear(), 0, 0);
   const diff = now.getTime() - startOfYear.getTime();
-  const oneDay = 1000 * 60 * 60 * 24;
-  const dayOfYear = Math.floor(diff / oneDay);
-  
-  const index = dayOfYear % numbers.length;
+  const oneHour = 1000 * 60 * 60;
+  const hourOfYear = Math.floor(diff / oneHour);
+
+  const index = hourOfYear % numbers.length;
   return numbers[index];
 }
 
